@@ -1,90 +1,52 @@
 <!DOCTYPE html>
+<!-- © 2026 Domen Arnuš. Vse pravice pridržane. -->
 <html lang="sl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QR Generator — Elektro Novateh</title>
-  <meta name="description" content="Generator QR kod in izkaznic za Elektro Novateh." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dc2626'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23fff'/%3E%3C/svg%3E" />
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color: #e2e8f0;
-      background: #080d1e;
-      overflow: hidden;
-    }
-    /* Animirano ozadje — lebdeči gradientni blobi (kot na ostalih straneh) */
-    .bg-blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .blob {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5;
-      animation: blob 14s ease-in-out infinite;
-    }
-    .blob.b1 { width: 30rem; height: 30rem; left: -8rem; top: -6rem; background: rgba(239,68,68,0.5); }
-    .blob.b2 { width: 28rem; height: 28rem; right: -6rem; top: 4rem; background: rgba(220,38,38,0.45); animation-delay: -4s; }
-    .blob.b3 { width: 26rem; height: 26rem; left: 30%; bottom: -10rem; background: rgba(248,113,113,0.4); animation-delay: -8s; }
-    @keyframes blob {
-      0%, 100% { transform: translate(0,0) scale(1); }
-      33% { transform: translate(40px,-50px) scale(1.1); }
-      66% { transform: translate(-30px,30px) scale(0.95); }
-    }
-    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
-    .wrap { position: relative; z-index: 1; width: 100%; max-width: 720px; text-align: center; }
-    .badge {
-      display: inline-block; margin-bottom: 16px; padding: 6px 14px;
-      border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
-      color: #fca5a5; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35);
-    }
-    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 10px; }
-    h1 span { background: linear-gradient(90deg,#f87171,#dc2626); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    p.lead { color: #94a3b8; margin: 0 0 32px; line-height: 1.6; }
-    .cards { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
-    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
-    a.card {
-      display: block; text-decoration: none; text-align: left; padding: 24px;
-      border-radius: 18px; color: inherit;
-      background: linear-gradient(160deg, rgba(16,24,46,0.9), rgba(12,18,38,0.9));
-      border: 1px solid rgba(120,150,205,0.2);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    a.card:hover { transform: translateY(-4px); border-color: rgba(239,68,68,0.6); box-shadow: 0 18px 40px rgba(40,8,12,0.55); }
-    .card .icon { font-size: 2rem; }
-    .card h2 { margin: 12px 0 6px; font-size: 1.15rem; }
-    .card small { color: #94a3b8; }
-    footer { margin-top: 30px; color: #64748b; font-size: 0.8rem; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR koda | Elektro Novateh</title>
+  <meta name="description" content="QR kode in izkaznice za Elektro Novateh.">
+  <meta name="theme-color" content="#0b0808">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="slog.css">
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-  </div>
-  <main class="wrap">
-    <span class="badge">⚡ ELEKTRO NOVATEH</span>
-    <h1><span>QR Orodja</span></h1>
-    <p class="lead">Generator QR kod in izkaznic za podjetje Elektro Novateh.</p>
-    <div class="cards">
-      <a class="card" href="qr-generator.html">
-        <div class="icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg></div>
-        <h2>QR Generator</h2>
-        <small>Ustvari in prenesi QR kodo.</small>
-      </a>
-      <a class="card" href="izkaznice.html">
-        <div class="icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c0-1.7 1.3-3 3-3s3 1.3 3 3M14 9h5M14 13h5"/></svg></div>
-        <h2>Izkaznice</h2>
-        <small>Generiraj izkaznice z QR kodami.</small>
-      </a>
-    </div>
-    <footer>© <span id="year"></span> Elektro Novateh</footer>
+  <header class="glava">
+    <a class="znamka" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c00"/><path d="M24 2a22 22 0 0 1 0 44z" fill="#2b2b2b"/><path d="M27 7 14 27h8l-4 15 17-20h-8z" fill="#fff"/></svg>Elektro Novateh</a>
+    <nav class="zavihki" aria-label="Orodja"><a href="./" aria-current="page">QR koda</a><a href="izkaznice.html">Izkaznice</a></nav>
+  </header>
+  <main class="delo">
+    <form class="nastavitve" onsubmit="return false">
+      <header>
+        <h1>QR koda</h1>
+        <p class="uvod">Za omaro, kombi ali račun. Kupec jo skenira in je pri vas.</p>
+      </header>
+      <fieldset class="skupina">
+        <legend class="oznaka" style="margin-bottom:7px">Kaj koda odpre</legend>
+        <div class="izbira">
+          <label><input type="radio" name="nacin" value="web"><span>Spletno stran</span></label>
+          <label><input type="radio" name="nacin" value="call"><span>Klic</span></label>
+          <label><input type="radio" name="nacin" value="email"><span>E-pošto</span></label>
+        </div>
+      </fieldset>
+      <div class="skupina" id="naslov">
+        <label class="oznaka" for="url">Naslov strani</label>
+        <input class="vnos" id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="namig">
+        <p class="namig" id="namig" role="status" hidden></p>
+        <button class="povezava" id="najdi" type="button" hidden>Najdi naslov v omrežju</button>
+      </div>
+      <div class="gumbi"><button class="gumb glavni" id="prenesi" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Prenesi QR kodo</button></div>
+    </form>
+    <section class="omara" aria-label="Predogled">
+      <div class="omara-slika">
+        <img src="slike/omara.webp" width="2640" height="1100" alt="">
+        <svg class="tablica" id="tablica" viewBox="0 0 780 880" role="img"></svg>
+      </div>
+    </section>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer class="noga"><span>© 2026 Elektro Novateh</span><span>Izdelal Domen Arnuš</span></footer>
+  <script src="vendor/qrcode.js"></script>
+  <script src="koda.js"></script>
+  <script src="tablica.js"></script>
 </body>
 </html>
