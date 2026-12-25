@@ -37,15 +37,15 @@ def material(name, color, rough=0.5, metal=0.0, bump=0.0, scale=300):
     return m
 
 
-STEEL = material("jeklo", (0.011, 0.023, 0.060), 0.42, 0.25, 0.35, 34)
-DARK = material("notranjost", (0.006, 0.010, 0.022), 0.7)
-BODY = material("ohisje", (0.15, 0.175, 0.225), 0.45)
-FACE = material("celo", (0.20, 0.23, 0.29), 0.42)
+STEEL = material("jeklo", (0.013, 0.010, 0.011), 0.40, 0.25, 0.35, 34)
+DARK = material("notranjost", (0.006, 0.004, 0.004), 0.7)
+BODY = material("ohisje", (0.050, 0.046, 0.048), 0.42)
+FACE = material("celo", (0.078, 0.072, 0.075), 0.38)
 LEVER = material("rocica", (0.012, 0.015, 0.022), 0.3)
 RED = material("rdeca", (0.60, 0.006, 0.006), 0.32)
 ZINC = material("cink", (0.55, 0.57, 0.60), 0.32, 1.0)
 SLOT = material("reza", (0.01, 0.01, 0.012), 0.6)
-WHITE = material("tablica", (0.93, 0.94, 0.96), 0.45)
+WHITE = material("tablica", (0.94, 0.94, 0.94), 0.45)
 
 
 def box(x, y, z, w, h, d, mat, bevel=0.03):
@@ -138,11 +138,20 @@ def area(loc, size, power, color, target=(0, 0, 0)):
 
 
 area((-7, 9, 11), 5, 2500, (1.0, 0.98, 0.96))
-area((11, 5, 9), 7, 480, (0.55, 0.72, 1.0), (4, 0, 0))
-area((-13, -4, 7), 6, 260, (0.5, 0.68, 1.0), (-6, 0, 0))
+area((13.5, 3, 5), 5, 1500, (1.0, 0.035, 0.02), (7, 0, 0))
+area((-13.5, -4, 5), 5, 1500, (1.0, 0.035, 0.02), (-7, 0, 0))
+# Rdeči luči ne svetita na tablico, da ostane bela in se koda dobro skenira
+brez = bpy.data.collections.new("brez_tablice")
+for o in bpy.data.objects:
+    if o.type == "MESH" and o.name != "tablica":
+        brez.objects.link(o)
+for o in bpy.data.objects:
+    if o.type == "LIGHT" and o.data.color[1] < 0.5:
+        o.light_linking.receiver_collection = brez
+
 world = bpy.data.worlds.new("svet")
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = (0.05, 0.08, 0.16, 1)
+world.node_tree.nodes["Background"].inputs[0].default_value = (0.08, 0.06, 0.06, 1)
 world.node_tree.nodes["Background"].inputs[1].default_value = 0.5
 scene.world = world
 
